@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grimoire
+  namespace: grimoire
+  labels:
+    app: grimoire
+spec:
+  # Rooms live in process memory: a second pod would hold different rooms, and a rolling
+  # update would split players across two pods. Every restart ends all live games.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: grimoire
+  template:
+    metadata:
+      labels:
+        app: grimoire
+    spec:
+      imagePullSecrets:
+        - name: github-regcred
+      securityContext:
+        # The image runs as the node user (1000).
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: grimoire
+          image: ghcr.io/griph72/grimoire:RELEASE.2026-11-24T01-28-56 # {"$imagepolicy": "flux-system:grimoire"}
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+          ports:
+            - containerPort: 3001
+              name: grimoire-tcp
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: grimoire-tcp
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: grimoire-tcp
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi

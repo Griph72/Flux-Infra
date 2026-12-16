@@ -69,3 +69,21 @@ spec:
             order: asc
 
 ---
+
+---
+
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+    name: grimoire
+    namespace: flux-system
+spec:
+    imageRepositoryRef:
+        name: grimoire
+        namespace: grimoire
+    filterTags:
+        pattern: '^RELEASE\.(?P<timestamp>.*)$'
+        extract: '$timestamp'
+    policy:
+        alphabetical:
+            order: asc
