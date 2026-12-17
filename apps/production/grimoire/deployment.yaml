@@ -32,6 +32,15 @@ spec:
         - name: grimoire
           image: ghcr.io/griph72/grimoire:RELEASE.2026-12-17T01-07-59 # {"$imagepolicy": "flux-system:grimoire"}
           imagePullPolicy: IfNotPresent
+          env:
+            # Pangolin sits in front: read the client address and scheme from X-Forwarded-*.
+            - name: TRUST_PROXY
+              value: "true"
+          # ADMIN_USERNAME, ADMIN_PASSWORD_HASH and SESSION_SECRET, created by hand.
+          # The image refuses to start without them.
+          envFrom:
+            - secretRef:
+                name: grimoire-secrets
           securityContext:
             allowPrivilegeEscalation: false
           ports:
