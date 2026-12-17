@@ -6,8 +6,9 @@ metadata:
   labels:
     app: grimoire
 spec:
-  # Rooms live in process memory: a second pod would hold different rooms, and a rolling
-  # update would split players across two pods. Every restart ends all live games.
+  # Rooms live in process memory, saved to a SQLite file on the volume: a second pod would hold
+  # different rooms, and a rolling update would split players across two pods. A restart only
+  # drops connections briefly; rooms are restored and phones rejoin automatically.
   replicas: 1
   strategy:
     type: Recreate
@@ -22,10 +23,11 @@ spec:
       imagePullSecrets:
         - name: github-regcred
       securityContext:
-        # The image runs as the node user (1000).
+        # The image runs as the node user (1000); fsGroup makes the data volume writable by it.
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
       containers:
         - name: grimoire
           image: ghcr.io/griph72/grimoire:RELEASE.2026-11-24T01-28-56 # {"$imagepolicy": "flux-system:grimoire"}
@@ -54,3 +56,11 @@ spec:
               memory: 64Mi
             limits:
               memory: 256Mi
+          # The image sets DB_PATH=/data/grimoire.db.
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: grimoire-data-pvc

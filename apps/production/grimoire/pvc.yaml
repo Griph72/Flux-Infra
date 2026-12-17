@@ -1,0 +1,13 @@
+# Saved rooms (SQLite), so games survive restarts and deploys.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: grimoire-data-pvc
+  namespace: grimoire
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 1Gi
