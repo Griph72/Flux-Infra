@@ -30,7 +30,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: grimoire
-          image: ghcr.io/griph72/grimoire:RELEASE.2026-11-24T01-28-56 # {"$imagepolicy": "flux-system:grimoire"}
+          image: ghcr.io/griph72/grimoire:RELEASE.2026-12-17T01-07-59 # {"$imagepolicy": "flux-system:grimoire"}
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
