@@ -36,6 +36,9 @@ spec:
             # Pangolin sits in front: read the client address and scheme from X-Forwarded-*.
             - name: TRUST_PROXY
               value: "true"
+            # Join links and QR codes always point at the public address.
+            - name: PUBLIC_URL
+              value: "https://mystery.griph.co.uk"
           # ADMIN_USERNAME, ADMIN_PASSWORD_HASH and SESSION_SECRET, created by hand.
           # The image refuses to start without them.
           envFrom:
