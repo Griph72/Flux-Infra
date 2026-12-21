@@ -30,7 +30,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: grimoire
-          image: ghcr.io/griph72/grimoire:RELEASE.2026-12-21T04-55-25 # {"$imagepolicy": "flux-system:grimoire"}
+          image: ghcr.io/griph72/grimoire:RELEASE.2026-12-21T14-47-28 # {"$imagepolicy": "flux-system:grimoire"}
           imagePullPolicy: IfNotPresent
           env:
             # Pangolin sits in front: read the client address and scheme from X-Forwarded-*.
